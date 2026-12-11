@@ -1,12 +1,63 @@
 <html lang="de">
   <head>
+    <meta charset="utf-8">
     <base href="/">
     <title>Buchstaben in Zahlen umwandeln</title>
-    <meta http-equiv="Content-type" content="text/html; charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
     <link rel="stylesheet" href="css/skeleton.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="app.js"></script>
   </head>
   <body>
-    <my-app>Loading...</my-app>
-  <script type="text/javascript" src="./prod/vendor.js"></script><script type="text/javascript" src="./prod/polyfills.js"></script><script type="text/javascript" src="./prod/app.js"></script></body>
+    <div class="container">
+      <div class="row">
+        <h3>Buchstaben in Zahlen umwandeln</h3>
+        <p>Nicht erschrecken wenn es hier anders aussieht als sonst. Ich habe mich entschlossen das Blog abzuschalten.<br> Da
+          dieses Tool hier allerdings sehr beliebt ist, gibt es das immer noch. In neuem, schlanken Gewand. Prima für unterwegs!</p>
+      </div>
+      <!-- autocomplete="off", damit der Browser beim Neuladen nichts wiederherstellt -->
+      <div class="row">
+        <div class="twelve columns">
+          <input id="word" class="u-full-width" type="text" placeholder="Bitte ein Wort eingeben" autocomplete="off">
+        </div>
+      </div>
+      <div class="row" id="modes" role="radiogroup" aria-labelledby="mode-label">
+        <label id="mode-label">Optionen für A - Z:</label>
+        <div class="twelve columns">
+          <label class="option"><input type="radio" name="mode" value="A1" autocomplete="off" checked>1 - 26</label>
+          <label class="option"><input type="radio" name="mode" value="A0" autocomplete="off">0 - 25</label>
+          <label class="option"><input type="radio" name="mode" value="A26" autocomplete="off">26 - 1</label>
+          <label class="option"><input type="radio" name="mode" value="A25" autocomplete="off">25 - 0</label>
+        </div>
+      </div>
+      <div id="results" hidden>
+        <div class="outputtable-scroll">
+          <table class="outputtable">
+            <thead>
+              <tr id="letters"></tr>
+            </thead>
+            <tbody>
+              <tr id="numbers"></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row">
+          <div class="two columns" id="add-label">Addition:</div>
+          <output class="ten columns" id="add" aria-labelledby="add-label"></output>
+        </div>
+        <div class="row">
+          <div class="two columns" id="sub-label">Subtraktion:</div>
+          <output class="ten columns" id="sub" aria-labelledby="sub-label"></output>
+        </div>
+        <div class="row">
+          <div class="two columns" id="mul-label">Multiplikation:</div>
+          <output class="ten columns" id="mul" aria-labelledby="mul-label"></output>
+        </div>
+        <div class="row">
+          <div class="two columns" id="div-label">Division:</div>
+          <output class="ten columns" id="div" aria-labelledby="div-label"></output>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>

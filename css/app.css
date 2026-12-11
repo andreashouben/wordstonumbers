@@ -1,4 +1,4 @@
-.outputtable td, 
+.outputtable td,
 .outputtable th {
     font-family: monospace;
     padding: 2px;
@@ -15,5 +15,5 @@
 }
 
 output {
-    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
