@@ -1,0 +1,6 @@
+[settings]
+# Für Node 6 gibt es kein arm64-Build, deshalb x64 über Rosetta
+arch = "x64"
+
+[tools]
+node = "6.17.1"
