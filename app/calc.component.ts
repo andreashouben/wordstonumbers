@@ -1,6 +1,9 @@
 import {Component} from '@angular/core';
 import * as _ from 'lodash';
 
+// TypeScript 2.0 kennt BigInt noch nicht
+declare const BigInt: any;
+
 const diff0 = 97;
 const diff1 = 96;
 const modes = {
@@ -28,9 +31,20 @@ export class CalcComponent {
     mul = '';
     div = '';
 
-    onKey() {
-        this.word = this.word.toLowerCase();
-        this.wordAsArray = this.word.split('');
+    onInput(field: HTMLInputElement) {
+        const lower = field.value.toLowerCase();
+        if (field.value !== lower) {
+            const caret = field.selectionStart;
+            field.value = lower;
+            field.setSelectionRange(caret, caret);
+        }
+        this.word = lower;
+        this.calculate();
+    }
+
+    calculate() {
+        // anders als split('') lässt toArray Emojis ganz
+        this.wordAsArray = _.toArray<string>(this.word);
         this.wordsAsNumbers =
             _.map(this.wordAsArray, (char) => {
                 return this.calcNumber(char, this.mode);
@@ -45,9 +59,10 @@ export class CalcComponent {
     };
 
     multiply(collection: number[]) {
-        return _.reduce(collection, (sum, n) => {
-            return sum * n;
-        }, 1);
+        // BigInt, weil große Produkte als number ungenau werden
+        return _.reduce(collection, (product: any, n) => {
+            return product * BigInt(n);
+        }, BigInt(1)).toString();
     };
 
     subtract(collection: number[]) {
@@ -57,6 +72,9 @@ export class CalcComponent {
     }
 
     divide(collection: number[]) {
+        if (_.includes(_.tail(collection), 0)) {
+            return Infinity;
+        }
         return _.reduce(_.tail(collection), (sum, n) => {
             return sum / n;
         }, _.head(collection));
@@ -69,7 +87,7 @@ export class CalcComponent {
             return '';
         } else {
             let i = 0;
-            while (sum > 10) {
+            while (sum >= 10) {
                 i++;
                 let digits = sum.toString().split('').map(Number);
                 sum = _.sum(digits);
@@ -90,7 +108,7 @@ export class CalcComponent {
         if (['A0', 'A1'].includes(mode)) {
             num = char.charCodeAt(0) - modes[mode];
         } else {
-            num = -(char.charCodeAt(0) - modes[mode]);
+            num = modes[mode] - char.charCodeAt(0);
         }
         if (['A0', 'A25'].includes(mode)) {
             min = 0; max = 26;

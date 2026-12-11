@@ -7,19 +7,20 @@
     </div>
     <div class="row">
         <div class="twelve columns">
-            <input class="u-full-width" type="text" [(ngModel)]="word" placeholder="Bitte ein Wort eingeben" (keyup)="onKey($event)">
+            <input class="u-full-width" type="text" [value]="word" placeholder="Bitte ein Wort eingeben" (input)="onInput($event.target)">
         </div>
     </div>
-    <div class="row">
-        <label>Optionen für A - Z:</label>
+    <div class="row" role="radiogroup" aria-labelledby="mode-label">
+        <label id="mode-label">Optionen für A - Z:</label>
         <div class="twelve columns">
-            <input type="radio" [(ngModel)]="mode" (ngModelChange)="onKey($event)" value="A1">1 - 26
-            <input type="radio" [(ngModel)]="mode" (ngModelChange)="onKey($event)" value="A0">0 - 25
-            <input type="radio" [(ngModel)]="mode" (ngModelChange)="onKey($event)" value="A26">26 - 1
-            <input type="radio" [(ngModel)]="mode" (ngModelChange)="onKey($event)" value="A25">25 - 0
+            <label class="option"><input type="radio" name="mode" [(ngModel)]="mode" (ngModelChange)="calculate()" value="A1">1 - 26</label>
+            <label class="option"><input type="radio" name="mode" [(ngModel)]="mode" (ngModelChange)="calculate()" value="A0">0 - 25</label>
+            <label class="option"><input type="radio" name="mode" [(ngModel)]="mode" (ngModelChange)="calculate()" value="A26">26 - 1</label>
+            <label class="option"><input type="radio" name="mode" [(ngModel)]="mode" (ngModelChange)="calculate()" value="A25">25 - 0</label>
         </div>
     </div>
     <div *ngIf="word.length > 0">
+        <div class="outputtable-scroll">
             <table class="outputtable">
                 <thead>
                     <tr>
@@ -32,38 +33,31 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
 
         <div class="row">
-            <div class="two columns">
+            <div class="two columns" id="add-label">
                 Addition:
             </div>
-            <div class="ten columns">
-                {{add}}
-            </div>
+            <output class="ten columns" aria-labelledby="add-label">{{add}}</output>
         </div>
         <div class="row">
-            <div class="two columns">
+            <div class="two columns" id="sub-label">
                 Subtraktion:
             </div>
-            <div class="ten columns">
-                {{sub}}
-            </div>
+            <output class="ten columns" aria-labelledby="sub-label">{{sub}}</output>
         </div>
         <div class="row">
-            <div class="two columns">
+            <div class="two columns" id="mul-label">
                 Multiplikation:
             </div>
-            <div class="ten columns">
-                {{mul}}
-            </div>
+            <output class="ten columns" aria-labelledby="mul-label">{{mul}}</output>
         </div>
         <div class="row">
-            <div class="two columns">
+            <div class="two columns" id="div-label">
                 Division:
             </div>
-            <div class="ten columns">
-                {{div}}
-            </div>
+            <output class="ten columns" aria-labelledby="div-label">{{div}}</output>
         </div>
     </div>
 </div>

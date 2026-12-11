@@ -4,3 +4,16 @@
     padding: 2px;
     text-align: center;
 }
+
+.outputtable-scroll {
+    overflow-x: auto;
+}
+
+.option {
+    display: inline;
+    font-weight: normal;
+}
+
+output {
+    word-wrap: break-word;
+}
