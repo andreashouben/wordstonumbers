@@ -1,0 +1,6 @@
+[settings]
+# Überschreibt das x64 aus dem Hauptprojekt
+arch = "arm64"
+
+[tools]
+node = "24"
