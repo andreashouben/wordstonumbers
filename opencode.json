@@ -1,0 +1,8 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "read", "resource": "qa", "effect": "deny" },
+    { "action": "read", "resource": "qa/*", "effect": "deny" },
+    { "action": "edit", "resource": "qa/*", "effect": "deny" }
+  ]
+}

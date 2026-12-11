@@ -10,5 +10,6 @@
     "noImplicitAny": false,
     "outDir": "dist",
     "types": ["core-js", "node"]
-  }
+  },
+  "exclude": ["node_modules", "dist", "qa"]
 }
